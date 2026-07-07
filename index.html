@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roast & Rest — Specialty Coffee</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown-dark: #2c1a0e;
+      --brown-mid:  #5c3d1e;
+      --brown-light:#a0724a;
+      --cream:      #f5f0e8;
+      --white:      #ffffff;
+      --text:       #1e1108;
+      --muted:      #7a6352;
+      --serif: 'Georgia', serif;
+      --sans: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--text); background: var(--white); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(44,26,14,0.85);
+      backdrop-filter: blur(8px);
+    }
+    nav .logo { font-family: var(--serif); font-size: 1.4rem; color: var(--cream); letter-spacing: .08em; }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a { color: var(--cream); text-decoration: none; font-size: .9rem; letter-spacing: .06em; opacity: .85; transition: opacity .2s; }
+    nav ul a:hover { opacity: 1; }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80') center/cover no-repeat;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(20,10,4,.55) 0%, rgba(20,10,4,.35) 60%, rgba(20,10,4,.7) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; text-align: center; color: var(--white); padding: 0 1rem; }
+    .hero-content h1 {
+      font-family: var(--serif); font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 400; letter-spacing: .04em; line-height: 1.1; margin-bottom: 1.2rem;
+    }
+    .hero-content p { font-size: 1.1rem; opacity: .85; margin-bottom: 2.4rem; letter-spacing: .05em; }
+    .btn {
+      display: inline-block; padding: .9rem 2.4rem;
+      border: 1.5px solid var(--white); color: var(--white);
+      text-decoration: none; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase;
+      transition: background .25s, color .25s;
+    }
+    .btn:hover { background: var(--white); color: var(--brown-dark); }
+
+    /* SECTION COMMONS */
+    section { padding: 7rem 4rem; }
+    .section-label {
+      font-size: .75rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--brown-light); margin-bottom: .8rem;
+    }
+    h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 1.5rem; }
+    .divider { width: 48px; height: 2px; background: var(--brown-light); margin-bottom: 2rem; }
+
+    /* ABOUT */
+    .about { background: var(--cream); }
+    .about-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-img img { width: 100%; height: 520px; object-fit: cover; display: block; }
+    .about-text p { line-height: 1.85; color: var(--muted); font-size: 1.02rem; }
+    .about-text p + p { margin-top: 1.2rem; }
+
+    /* MENU */
+    .menu { background: var(--white); }
+    .menu-inner { max-width: 1200px; margin: 0 auto; }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 1rem;
+    }
+    .menu-card { border: 1px solid #e8e0d5; overflow: hidden; }
+    .menu-card img { width: 100%; height: 240px; object-fit: cover; display: block; transition: transform .4s; }
+    .menu-card:hover img { transform: scale(1.04); }
+    .menu-card-body { padding: 1.5rem; }
+    .menu-card-body h3 { font-family: var(--serif); font-size: 1.25rem; margin-bottom: .5rem; }
+    .menu-card-body p { font-size: .92rem; color: var(--muted); line-height: 1.7; }
+    .menu-card-body .price { display: block; margin-top: .8rem; font-size: .95rem; color: var(--brown-mid); font-weight: 600; }
+
+    /* GALLERY */
+    .gallery { background: var(--brown-dark); padding: 5rem 0; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 260px 260px;
+    }
+    .gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.9); transition: filter .3s; }
+    .gallery-grid img:hover { filter: brightness(1.05); }
+    .gallery-grid .tall { grid-row: span 2; }
+
+    /* VISIT */
+    .visit { background: var(--cream); }
+    .visit-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    .visit-info p { color: var(--muted); line-height: 1.9; font-size: 1rem; }
+    .info-block { margin-bottom: 2rem; }
+    .info-block h4 { font-family: var(--serif); font-size: 1.1rem; margin-bottom: .5rem; }
+    .visit-map img { width: 100%; height: 360px; object-fit: cover; display: block; }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown-dark); color: rgba(245,240,232,.55);
+      text-align: center; padding: 2.5rem 4rem;
+      font-size: .85rem; letter-spacing: .04em;
+    }
+    footer span { color: rgba(245,240,232,.8); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      .about-inner, .visit-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .gallery-grid .tall { grid-row: span 1; }
+    }
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Roast &amp; Rest</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Good Coffee,<br>Good Moments.</h1>
+      <p>Specialty coffee roasted in-house, served with care.</p>
+      <a href="#menu" class="btn">View Our Menu</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80" alt="Cafe interior">
+      </div>
+      <div class="about-text">
+        <p class="section-label">Our Story</p>
+        <h2>A Place to Slow Down</h2>
+        <div class="divider"></div>
+        <p>Roast &amp; Rest was born from a simple belief — that a great cup of coffee deserves an equally great space. We source single-origin beans from small farms and roast them weekly to preserve their natural character.</p>
+        <p>Our space is designed for lingering: warm wood, soft light, and a menu built around honest flavors. Whether you stop in for a quick espresso or settle in for the afternoon, you are always welcome here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="menu-inner">
+      <p class="section-label">What We Offer</p>
+      <h2>Our Menu</h2>
+      <div class="divider"></div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Espresso">
+          <div class="menu-card-body">
+            <h3>Espresso</h3>
+            <p>Rich, concentrated, and balanced — pulled from our house blend of Ethiopian and Colombian beans.</p>
+            <span class="price">4,500 KRW</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Latte">
+          <div class="menu-card-body">
+            <h3>Flat White</h3>
+            <p>Velvety microfoam over a double ristretto. Smooth, strong, and satisfying.</p>
+            <span class="price">6,000 KRW</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="Cold Brew">
+          <div class="menu-card-body">
+            <h3>Cold Brew</h3>
+            <p>Steeped for 18 hours, served over ice. Clean bitterness, natural sweetness.</p>
+            <span class="price">6,500 KRW</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80" alt="Pastry">
+          <div class="menu-card-body">
+            <h3>Croissant</h3>
+            <p>Baked fresh each morning. Crisp layers, buttery core — best paired with an espresso.</p>
+            <span class="price">4,000 KRW</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=600&q=80" alt="Pour Over">
+          <div class="menu-card-body">
+            <h3>Pour Over</h3>
+            <p>Single-origin, brewed to order. Ask our barista about today's rotating selection.</p>
+            <span class="price">7,000 KRW</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Cake">
+          <div class="menu-card-body">
+            <h3>Seasonal Cake</h3>
+            <p>A rotating slice made in-house. Flavors change with the season — always worth trying.</p>
+            <span class="price">5,500 KRW</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="gallery-grid">
+      <img class="tall" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80" alt="cafe">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="coffee">
+      <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=600&q=80" alt="barista">
+      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="coffee art">
+      <img src="https://images.unsplash.com/photo-1507914997760-a47e7b1ec60d?w=600&q=80" alt="interior">
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="visit-inner">
+      <div class="visit-info">
+        <p class="section-label">Come Find Us</p>
+        <h2>Visit Us</h2>
+        <div class="divider"></div>
+        <div class="info-block">
+          <h4>Location</h4>
+          <p>12 Bukchon-ro, Jongno-gu<br>Seoul, South Korea</p>
+        </div>
+        <div class="info-block">
+          <h4>Hours</h4>
+          <p>Monday – Friday &nbsp; 8:00 – 21:00<br>Saturday – Sunday &nbsp; 9:00 – 22:00</p>
+        </div>
+        <div class="info-block">
+          <h4>Contact</h4>
+          <p>hello@roastandrest.kr<br>+82 02-1234-5678</p>
+        </div>
+      </div>
+      <div class="visit-map">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80" alt="Cafe exterior">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 <span>Roast &amp; Rest</span>. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
